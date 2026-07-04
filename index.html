@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Cumpleaños</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght=200;300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e3f1f6 50%, #b9daf0 100%);
+            color: #1d1d1f;
+            text-align: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* TARJETA PRINCIPAL */
+        .tarjeta-container {
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 50; /* Por encima del océano */
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 30px rgba(160, 190, 210, 0.2);
+        }
+
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            font-weight: 300;
+            color: #1a4263;
+            margin: 0 0 5px 0;
+        }
+
+        .subtitulo {
+            font-weight: 300;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #5c758a;
+            margin-bottom: 35px;
+        }
+
+        /* CUENTA REGRESIVA */
+        .seccion-reloj-nativa {
+            margin: 30px auto;
+            max-width: 360px;
+        }
+
+        .reloj-titulo {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8fa4b5;
+            margin-bottom: 15px;
+        }
+
+        .reloj-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .reloj-bloque {
+            display: flex;
+            flex-direction: column;
+            width: 22%;
+        }
+
+        .reloj-numero {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #1d3952;
+        }
+
+        .reloj-etiqueta {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9cb1c0;
+            margin-top: 5px;
+        }
+
+        /* DETALLES DEL EVENTO */
+        .bloque-info {
+            margin-top: 30px;
+        }
+
+        .dato-item {
+            margin: 30px 0;
+        }
+
+        .dato-item span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8fa4b5;
+            margin-bottom: 8px;
+        }
+
+        .dato-item p {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #243e56;
+        }
+
+        .btn-maps {
+            display: inline-block;
+            background: #4e7d9c;
+            color: white;
+            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(78, 125, 156, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-maps:hover {
+            background: #39617d;
+            transform: translateY(-2px);
+        }
+
+        .no-faltes {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.8rem;
+            color: #4e7d9c;
+            margin-top: 40px;
+        }
+
+        /* ==========================================
+           OCÉANO ANIMADO CON TUS IMÁGENES EXACTAS
+           ========================================== */
+
+        .contenedor-marino {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .img-marina {
+            display: block;
+            width: 100%;
+            height: auto;
+            opacity: 0.85; /* Un poco más de opacidad para que se luzcan los dibujos */
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        /* ANIMACIONES Y POSICIONES */
+        .capa-tiburon-martillo { /* 1000078577.png */
+            top: 10%;
+            width: 150px;
+            animation: nadarIzquierda 25s linear infinite;
+        }
+
+        .capa-mantarrayas { /* 1000078576.png */
+            top: 20%;
+            width: 160px;
+            animation: nadarDerecha 30s linear infinite;
+        }
+
+        .capa-tiburon-ballena { /* 1000078579.png */
+            top: 40%;
+            width: 220px;
+            animation: nadarIzquierdaDiagonal 35s linear infinite;
+        }
+
+        .capa-ballena-crayon { /* 1000078575.png */
+            top: 60%;
+            width: 140px;
+            animation: nadarDerecha 22s linear infinite reverse;
+        }
+
+        .capa-medusa { /* 1000078571.png */
+            top: 30%;
+            left: 10%;
+            width: 80px;
+            animation: flotarVertical 8s infinite ease-in-out alternate;
+        }
+
+        .capa-tortuga { /* 1000078573.png */
+            bottom: 25%;
+            width: 110px;
+            animation: nadarDerecha 28s linear infinite;
+        }
+
+        .capa-cola-ballena { /* 1000078578.png */
+            bottom: 5%;
+            right: 5%;
+            width: 130px;
+            animation: balanceoCola 6s infinite ease-in-out alternate;
+        }
+
+        .capa-cangrejo { /* 1000078572.png */
+            bottom: 2%;
+            left: 15%;
+            width: 80px;
+            animation: caminarCangrejo 5s infinite ease-in-out alternate;
+        }
+
+        .capa-estrella-mar { /* 1000078574.png */
+            bottom: 3%;
+            right: 25%;
+            width: 90px;
+            animation: rotarLento 10s infinite linear;
+        }
+
+        .capa-algas { /* 1000078580.png (Algas/Burbujas) */
+            bottom: -20px;
+            left: 5%;
+            width: 100px;
+            animation: balanceoAlgas 4s infinite ease-in-out alternate;
+        }
+
+        .capa-algas-2 { /* Copia de las algas para el otro lado */
+            bottom: -20px;
+            right: 10%;
+            width: 120px;
+            animation: balanceoAlgas 5s infinite ease-in-out alternate-reverse;
+            transform: scaleX(-1);
+        }
+
+        /* KEYFRAMES */
+        @keyframes nadarDerecha {
+            0% { left: -250px; transform: scaleX(1); }
+            100% { left: 115%; transform: scaleX(1); }
+        }
+
+        @keyframes nadarIzquierda {
+            0% { right: -250px; transform: scaleX(1); }
+            100% { right: 115%; transform: scaleX(1); }
+        }
+
+        @keyframes nadarIzquierdaDiagonal {
+            0% { right: -250px; transform: translateY(0); }
+            100% { right: 115%; transform: translateY(-80px); }
+        }
+
+        @keyframes flotarVertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-30px); }
+        }
+
+        @keyframes balanceoCola {
+            0% { transform: rotate(-5deg) translateY(0); }
+            100% { transform: rotate(5deg) translateY(-15px); }
+        }
+
+        @keyframes caminarCangrejo {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(40px); }
+        }
+
+        @keyframes rotarLento {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes balanceoAlgas {
+            0% { transform: rotate(-8deg); transform-origin: bottom center; }
+            100% { transform: rotate(8deg); transform-origin: bottom center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FAUNA MARINA (CON LOS NOMBRES EXACTOS Y VERIFICADOS) -->
+    
+    <div class="contenedor-marino capa-tiburon-martillo">
+        <img src="1000078577.png" alt="Tiburón Martillo" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-mantarrayas">
+        <img src="1000078576.png" alt="Mantarrayas" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-tiburon-ballena">
+        <img src="1000078579.png" alt="Tiburón Ballena" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-ballena-crayon">
+        <img src="1000078575.png" alt="Ballena Dibujo" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-medusa">
+        <img src="1000078571.png" alt="Medusa" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-tortuga">
+        <img src="1000078573.png" alt="Tortuga Marina" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-cola-ballena">
+        <img src="1000078578.png" alt="Cola de Ballena" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-cangrejo">
+        <img src="1000078572.png" alt="Cangrejo" class="img-marina">
+    </div>
+
+    <div class="contenedor-marino capa-estrella-mar">
+        <img src="1000078574.png" alt="Estrella de Mar" class="img-marina">
+    </div>
+
+    <!-- Tu imagen 1000078580.png son algas, las anclamos abajo para que queden geniales -->
+    <div class="contenedor-marino capa-algas">
+        <img src="1000078580.png" alt="Algas" class="img-marina">
+    </div>
+    <div class="contenedor-marino capa-algas-2">
+        <img src="1000078580.png" alt="Algas" class="img-marina">
+    </div>
+
+    <!-- TARJETA CENTRAL -->
+    <div class="tarjeta-container">
+        <h1>Cumpleaños de Emma</h1>
+        <div class="subtitulo">Te invito a festejar</div>
+
+        <!-- RELOJ -->
+        <div class="seccion-reloj-nativa">
+            <div class="reloj-titulo">¿Cuánto falta?</div>
+            <div class="reloj-grid">
+                <div class="reloj-bloque">
+                    <span class="reloj-numero" id="dias">00</span>
+                    <span class="reloj-etiqueta">Días</span>
+                </div>
+                <div class="reloj-bloque">
+                    <span class="reloj-numero" id="horas">00</span>
+                    <span class="reloj-etiqueta">Horas</span>
+                </div>
+                <div class="reloj-bloque">
+                    <span class="reloj-numero" id="minutos">00</span>
+                    <span class="reloj-etiqueta">Min</span>
+                </div>
+                <div class="reloj-bloque">
+                    <span class="reloj-numero" id="segundos">00</span>
+                    <span class="reloj-etiqueta">Seg</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="bloque-info">
+            <div class="dato-item">
+                <span>¿Cuándo?</span>
+                <p>Sábado, 26 de Septiembre</p>
+            </div>
+            
+            <div class="dato-item">
+                <span>Horario</span>
+                <p>13:00 a 16:00 hs</p>
+            </div>
+            
+            <div class="dato-item">
+                <span>Lugar</span>
+                <p>El Tala 266</p>
+                <a href="https://maps.google.com/?q=El+Tala+266" target="_blank" class="btn-maps">Ver Ubicación</a>
+            </div>
+
+            <div class="no-faltes">¡No faltes!</div>
+        </div>
+    </div>
+
+    <script>
+        function actualizarReloj() {
+            // Configurar fecha del cumple
+            const fechaObjetivo = new Date('September 26, 2026 13:00:00').getTime();
+            const ahora = new Date().getTime();
+            const distancia = fechaObjetivo - ahora;
+
+            if (distancia < 0) {
+                document.querySelector('.seccion-reloj-nativa').innerHTML = "<div class='reloj-titulo' style='font-size:1.2rem; color:#1a4263; font-weight:600;'>¡Llegó el día! 🎉</div>";
+                return;
+            }
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').innerText = dias < 10 ? '0' + dias : dias;
+            document.getElementById('horas').innerText = horas < 10 ? '0' + horas : horas;
+            document.getElementById('minutos').innerText = minutos < 10 ? '0' + minutos : minutos;
+            document.getElementById('segundos').innerText = segundos < 10 ? '0' + segundos : segundos;
+        }
+
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+    </script>
+</body>
+</html>
